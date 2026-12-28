@@ -11,6 +11,7 @@ jobs:
           cd FpsCounter
           sed -i 's/ mod\/logger\.cpp//' jni/Android.mk
           sed -i -e '/#include <mod\/logger.h>/d' -e '/logger->SetTag/d' -e '/logger->Error/d' jni/main.cpp
+          sed -i -e 's/SetEdge(1);/SetEdge(0);/' -e 's/SetScale(1\.4f \* s);/SetScale(0.7f * s);/' jni/main.cpp
           "$ANDROID_NDK_LATEST_HOME/ndk-build" -B
       - uses: actions/upload-artifact@v4
         with:
